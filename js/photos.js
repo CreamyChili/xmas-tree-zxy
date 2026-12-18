@@ -2,10 +2,10 @@
  * 照片：加载、做成金框拍立得、沿树身螺旋排布。
  */
 import * as THREE from 'three';
-import { CONFIG } from './config.js?v=1';
-import { mainGroup, camera } from './scene.js?v=1';
-import { Particle, particleSystem } from './particle.js?v=1';
-import { createPlaceholderTexture, createGlowTexture } from './utils.js?v=1';
+import { CONFIG } from './config.js?v=2';
+import { mainGroup, camera } from './scene.js?v=2';
+import { Particle, particleSystem } from './particle.js?v=2';
+import { createPlaceholderTexture, createGlowTexture } from './utils.js?v=2';
 
 /**
  * 黄金角。照片沿螺旋排布时只按高度算角度会退化：
@@ -24,7 +24,7 @@ const FRAME_MAT = new THREE.MeshStandardMaterial({
     metalness: 1.0,
     roughness: 0.1,
     // 相框自己带一点点辉光，配合 Bloom 就有了「发光边框」的观感
-    emissive: 0xc79cff,
+    emissive: 0xffb45e,
     emissiveIntensity: 0.55,
 });
 

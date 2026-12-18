@@ -14,9 +14,9 @@
  * 这样 2300 颗粒子依旧只有个位数 draw call。
  */
 import * as THREE from 'three';
-import { CONFIG, STATE } from './config.js?v=1';
-import { mainGroup } from './scene.js?v=1';
-import { createGlowTexture } from './utils.js?v=1';
+import { CONFIG, STATE } from './config.js?v=2';
+import { mainGroup } from './scene.js?v=2';
+import { createGlowTexture } from './utils.js?v=2';
 
 /** 礼盒停在树根的高度上，开场时略微偏上，让它在画面中下部而不是贴着屏幕底 */
 const BOX_Y = -2.6;
@@ -229,7 +229,7 @@ function createStarTrail() {
         const sprite = new THREE.Sprite(
             new THREE.SpriteMaterial({
                 map: tex,
-                color: 0xe4c8ff,
+                color: 0xffd9a8,
                 transparent: true,
                 opacity: 0,
                 blending: THREE.AdditiveBlending,
@@ -615,10 +615,10 @@ function createGiftBox() {
     boxMats = [];
 
     const roseMat = new THREE.MeshStandardMaterial({
-        color: 0x6a3aa0,
+        color: 0x8e1b3f,
         metalness: 0.45,
         roughness: 0.32,
-        emissive: 0x2a1038,
+        emissive: 0x3d0a1c,
         emissiveIntensity: 0.35,
         transparent: true,
         opacity: 1,
@@ -627,7 +627,7 @@ function createGiftBox() {
         color: CONFIG.colors.champagneGold,
         metalness: 1,
         roughness: 0.18,
-        emissive: 0x4a2a6a,
+        emissive: 0x6a4a10,
         emissiveIntensity: 0.7,
         transparent: true,
         opacity: 1,

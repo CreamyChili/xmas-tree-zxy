@@ -11,7 +11,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-import { CONFIG, STATE } from './config.js?v=1';
+import { CONFIG, STATE } from './config.js?v=2';
 
 export let scene;
 export let camera;
@@ -64,11 +64,11 @@ function setupEnvironment() {
 function setupLights() {
     scene.add(new THREE.AmbientLight(0xffffff, 0.6));
 
-    const innerLight = new THREE.PointLight(0xc9a0ff, 2, 20);
+    const innerLight = new THREE.PointLight(0xffcc66, 2, 20);
     innerLight.position.set(0, 5, 0);
     mainGroup.add(innerLight);
 
-    const spotGold = new THREE.SpotLight(0xd8bcff, 1200);
+    const spotGold = new THREE.SpotLight(0xf6d3a6, 1200);
     spotGold.position.set(30, 40, 40);
     spotGold.angle = 0.5;
     spotGold.penumbra = 0.5;
@@ -79,7 +79,7 @@ function setupLights() {
     spotBlue.position.set(-30, 20, -30);
     scene.add(spotBlue);
 
-    const fill = new THREE.DirectionalLight(0xf3e6ff, 0.8);
+    const fill = new THREE.DirectionalLight(0xfff1da, 0.8);
     fill.position.set(0, 0, 50);
     scene.add(fill);
 }

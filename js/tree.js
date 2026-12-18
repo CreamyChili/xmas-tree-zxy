@@ -9,10 +9,10 @@
  * 再往 kinds 里加一行（weight 是出现概率，别超过 0.01 太多）。
  */
 import * as THREE from 'three';
-import { CONFIG, STATE } from './config.js?v=1';
-import { mainGroup, camera, clock } from './scene.js?v=1';
-import { Particle, particleSystem, registerInstancedMesh } from './particle.js?v=1';
-import { createGlowTexture } from './utils.js?v=1';
+import { CONFIG, STATE } from './config.js?v=2';
+import { mainGroup, camera, clock } from './scene.js?v=2';
+import { Particle, particleSystem, registerInstancedMesh } from './particle.js?v=2';
+import { createGlowTexture } from './utils.js?v=2';
 
 let star = null;
 let starGlow = null;
@@ -38,7 +38,7 @@ export function createTree() {
             // 金尘要"亮"但不能"发白"：自发光用饱和的琥珀金，
             // 强度控制在刚够擦过 Bloom 阈值的程度 —— 太高会被 Reinhard 色调映射推成奶白，
             // 满树金点就成了一层粉笔灰，反而失去金色
-            emissive: 0xb08cff, emissiveIntensity: 1.0,
+            emissive: 0xffb257, emissiveIntensity: 1.0,
             envMapIntensity: 2.2,
         }),
         gem: new THREE.MeshStandardMaterial({
@@ -49,7 +49,7 @@ export function createTree() {
         apple: new THREE.MeshPhysicalMaterial({
             color: CONFIG.colors.accentRed,
             metalness: 0.3, roughness: 0.16, clearcoat: 1.0,
-            emissive: 0x3a1a6b, emissiveIntensity: 0.8,
+            emissive: 0x10301c, emissiveIntensity: 0.8,
         }),
     };
 
@@ -59,9 +59,9 @@ export function createTree() {
     // 权重：几乎全是星尘，只在枝头挂几颗小苹果点缀。
     // 装饰物再好看也是陪衬 —— 一多就把整棵树变成一堆果子，星尘的通透感全没了。
     const kinds = [
-        { type: 'SPARK_PINK', geo: geo.spark, mat: mat.pink,  weight: 0.47, scale: [0.16, 0.33] },
+        { type: 'SPARK_PINK', geo: geo.spark, mat: mat.pink,  weight: 0.55, scale: [0.16, 0.33] },
         { type: 'SPARK_GOLD', geo: geo.spark, mat: mat.gold,  weight: 0.34, scale: [0.15, 0.3] },
-        { type: 'GEM',        geo: geo.gem,   mat: mat.gem,   weight: 0.18, scale: [0.18, 0.34] },
+        { type: 'GEM',        geo: geo.gem,   mat: mat.gem,   weight: 0.10, scale: [0.18, 0.34] },
         { type: 'APPLE',      geo: geo.apple, mat: mat.apple, weight: 0.006, scale: [0.6, 0.85] },
     ];
 
@@ -174,8 +174,8 @@ function createStar() {
     geometry.center();
 
     const material = new THREE.MeshStandardMaterial({
-        color: 0xffe9ff,
-        emissive: 0xc79cff, emissiveIntensity: 1.1,
+        color: 0xfff0cc,
+        emissive: 0xffb45e, emissiveIntensity: 1.1,
         metalness: 0.85, roughness: 0.08,
     });
 
@@ -189,7 +189,7 @@ function createStar() {
     starGlow = new THREE.Sprite(
         new THREE.SpriteMaterial({
             map: createGlowTexture(),
-            color: 0xe4c8ff,
+            color: 0xffd9a8,
             transparent: true,
             opacity: 0.75,
             blending: THREE.AdditiveBlending,
@@ -211,7 +211,7 @@ export function createDust() {
 
     const geometry = new THREE.SphereGeometry(0.5, 6, 6);
     const material = new THREE.MeshBasicMaterial({
-        color: 0xf2e4ff,
+        color: 0xffe8cd,
         transparent: true,
         opacity: 0.55,
         blending: THREE.AdditiveBlending,

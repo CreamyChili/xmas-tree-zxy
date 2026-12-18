@@ -5,13 +5,13 @@
 
 export const CONFIG = {
     colors: {
-        bg: 0x150a20,            // 深邃午夜酒红
-        fog: 0x2a1236,
-        champagneGold: 0xdcc4ff,
+        bg: 0x1a0a18,            // 深邃午夜酒红
+        fog: 0x2b0e22,
+        champagneGold: 0xf3cf9c,
         pinkDream: 0xffa6da,     // 主色调：梦幻粉
-        roseDeep: 0xb98ae6,
-        accentRed: 0x8f6ae0,
-        cream: 0xfff2fb,
+        roseDeep: 0xe08fc6,
+        accentRed: 0x2f8552,
+        cream: 0xfff5ea,
     },
 
     /**
