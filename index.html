@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas · 有一棵圣诞树送给你</title>
+    <meta name="description" content="用手势和照片点亮的 3D 粒子圣诞树，基于 Three.js 与 MediaPipe。">
+    <meta name="theme-color" content="#150a20">
+
+    <!-- 分享到社交平台时的预览卡片 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Merry Christmas · 有一棵圣诞树送给你">
+    <meta property="og:description" content="点一下「点亮」，看星尘聚成圣诞树，流星带着光迹绕树升顶。">
+    <meta property="og:url" content="https://creamychili.github.io/xmas-tree-yzy/">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/style.css?v=1">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+            "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/+esm"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <div class="loader-text">Loading Memories</div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <h1>Merry Christmas</h1>
+        <div id="love-note"><b>To 欣妍：</b><br>圣诞快乐！<br>祝你所有的愿望都会实现，<br>接下来考试都会顺利通过！<br>2026年12月25日。</div>
+
+        <div class="controls-wrapper">
+            <div class="btn-group">
+                <label class="upload-btn">
+                    Select Folder
+                    <input type="file" id="folder-input" webkitdirectory directory multiple>
+                </label>
+
+                <label class="upload-btn">
+                    Select Files
+                    <input type="file" id="file-input" multiple accept="image/*">
+                </label>
+            </div>
+            <div class="btn-group">
+                <button class="upload-btn" id="save-btn" type="button">Save Image</button>
+                <button class="upload-btn" id="help-btn" type="button">Controls</button>
+                <button class="upload-btn" id="sound-btn" type="button">Sound On</button>
+            </div>
+            <p class="hint-text">
+                拖拽旋转 · 滚轮缩放<br>
+                H 隐藏界面 · T 聚成树 · S 散开 · D 调试
+            </p>
+        </div>
+    </div>
+
+    <!-- 开场前的仪式：先给一句"有一颗圣诞树送给你"，点「点亮」才开演 -->
+    <div id="gift-intro">
+        <div class="gift-card">
+            <p class="gift-line">张欣妍</p>
+            <p class="gift-line gift-line-main">有一颗圣诞树送给你</p>
+            <p class="gift-sub">2026 · Merry Christmas</p>
+            <button class="gift-btn" id="gift-start" type="button">点亮</button>
+        </div>
+    </div>
+
+    <!-- 首次进入的引导：不讲清楚要做什么手势，用户开了摄像头也只会发愣 -->
+    <div id="onboarding" hidden>
+        <div class="onboarding-card">
+            <h2>用手势控制这棵树</h2>
+            <ul class="gesture-list">
+                <li>
+                    <span class="gesture-emoji">✊</span>
+                    <strong>握拳</strong>
+                    <span>粒子聚合成圣诞树</span>
+                </li>
+                <li>
+                    <span class="gesture-emoji">🖐️</span>
+                    <strong>张开手掌</strong>
+                    <span>炸裂成星云，左右移动手掌转动视角</span>
+                </li>
+                <li>
+                    <span class="gesture-emoji">🤏</span>
+                    <strong>捏合手指</strong>
+                    <span>随机抓一张照片放大到眼前</span>
+                </li>
+            </ul>
+            <p class="onboarding-note">
+                没有摄像头也能玩：拖拽旋转、滚轮缩放，<kbd>T</kbd> / <kbd>S</kbd> 切换形态。
+            </p>
+            <button class="upload-btn onboarding-start" id="onboarding-close" type="button">开始</button>
+        </div>
+    </div>
+
+    <div id="webcam-wrapper" class="cam-off">
+        <video id="webcam" autoplay playsinline muted></video>
+        <div id="debug-info">—</div>
+        <div id="status-info">正在打开摄像头…</div>
+        <div id="cam-hint">✊ 握拳聚树 · 🖐 张手星云 · 🤏 捏合看照片</div>
+        <button id="cam-retry" type="button" hidden>开启摄像头</button>
+    </div>
+
+    <audio id="bgm" src="./bgm-winter.mp3?v=1" loop preload="auto" playsinline webkit-playsinline></audio>
+
+    <script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>
