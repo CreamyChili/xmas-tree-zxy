@@ -9,10 +9,10 @@
  * 再往 kinds 里加一行（weight 是出现概率，别超过 0.01 太多）。
  */
 import * as THREE from 'three';
-import { CONFIG, STATE } from './config.js?v=3';
-import { mainGroup, camera, clock } from './scene.js?v=3';
-import { Particle, particleSystem, registerInstancedMesh } from './particle.js?v=3';
-import { createGlowTexture } from './utils.js?v=3';
+import { CONFIG, STATE } from './config.js?v=4';
+import { mainGroup, camera, clock } from './scene.js?v=4';
+import { Particle, particleSystem, registerInstancedMesh } from './particle.js?v=4';
+import { createGlowTexture } from './utils.js?v=4';
 
 let star = null;
 let starGlow = null;
@@ -49,7 +49,7 @@ export function createTree() {
         apple: new THREE.MeshPhysicalMaterial({
             color: CONFIG.colors.accentRed,
             metalness: 0.3, roughness: 0.16, clearcoat: 1.0,
-            emissive: 0x6e0018, emissiveIntensity: 0.8,
+            emissive: 0x8a0a1e, emissiveIntensity: 1.0,
         }),
     };
 
@@ -62,7 +62,7 @@ export function createTree() {
         { type: 'SPARK_PINK', geo: geo.spark, mat: mat.pink,  weight: 0.55, scale: [0.16, 0.33] },
         { type: 'SPARK_GOLD', geo: geo.spark, mat: mat.gold,  weight: 0.34, scale: [0.15, 0.3] },
         { type: 'GEM',        geo: geo.gem,   mat: mat.gem,   weight: 0.10, scale: [0.18, 0.34] },
-        { type: 'APPLE',      geo: geo.apple, mat: mat.apple, weight: 0.006, scale: [0.6, 0.85] },
+        { type: 'APPLE',      geo: geo.apple, mat: mat.apple, weight: 0.02, scale: [0.6, 0.85] },
     ];
 
     // InstancedMesh 的容量必须提前确定，所以先掷骰子决定每种各有几个
