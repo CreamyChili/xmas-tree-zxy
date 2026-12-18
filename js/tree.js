@@ -9,10 +9,10 @@
  * 再往 kinds 里加一行（weight 是出现概率，别超过 0.01 太多）。
  */
 import * as THREE from 'three';
-import { CONFIG, STATE } from './config.js?v=2';
-import { mainGroup, camera, clock } from './scene.js?v=2';
-import { Particle, particleSystem, registerInstancedMesh } from './particle.js?v=2';
-import { createGlowTexture } from './utils.js?v=2';
+import { CONFIG, STATE } from './config.js?v=3';
+import { mainGroup, camera, clock } from './scene.js?v=3';
+import { Particle, particleSystem, registerInstancedMesh } from './particle.js?v=3';
+import { createGlowTexture } from './utils.js?v=3';
 
 let star = null;
 let starGlow = null;
@@ -49,7 +49,7 @@ export function createTree() {
         apple: new THREE.MeshPhysicalMaterial({
             color: CONFIG.colors.accentRed,
             metalness: 0.3, roughness: 0.16, clearcoat: 1.0,
-            emissive: 0x10301c, emissiveIntensity: 0.8,
+            emissive: 0x6e0018, emissiveIntensity: 0.8,
         }),
     };
 

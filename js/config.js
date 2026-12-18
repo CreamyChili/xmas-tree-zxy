@@ -10,7 +10,7 @@ export const CONFIG = {
         champagneGold: 0xf3cf9c,
         pinkDream: 0xffa6da,     // 主色调：梦幻粉
         roseDeep: 0xe08fc6,
-        accentRed: 0x2f8552,
+        accentRed: 0xc2183c,
         cream: 0xfff5ea,
     },
 
